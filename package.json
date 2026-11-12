@@ -1,0 +1,14 @@
+{
+  "name": "everlum-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Copia local de everlum.com.mx",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "assets": "node scripts/fetch-assets.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
