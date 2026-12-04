@@ -9,6 +9,7 @@
     "assets": "node scripts/fetch-assets.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
   }
 }

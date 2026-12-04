@@ -16,12 +16,18 @@ const {
   notFound,
 } = require("./lib/render");
 
+const registro = require("./lib/registro-routes");
+
+const basicAuth = require("./lib/basic-auth");
+
 const app = express();
 const port = process.env.PORT || 3010;
 const messages = [];
 
+app.use(basicAuth);
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(registro.BASE, registro.router);
 
 app.get("/", (req, res) => {
   res.send(homePage(req.query.enviado === "1"));
