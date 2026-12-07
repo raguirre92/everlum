@@ -47,6 +47,15 @@
   }
   if (tipo && otroWrap && otro) tipo.addEventListener("change", toggleOtro);
 
+  var tiposProyecto = form ? form.querySelectorAll("input[name=tipo_proyecto]") : [];
+  function syncTipoProyecto() {
+    if (!tiposProyecto.length) return;
+    var any = false;
+    for (var i = 0; i < tiposProyecto.length; i++) if (tiposProyecto[i].checked) any = true;
+    tiposProyecto[0].setCustomValidity(any ? "" : "Elige interior, exterior o ambos.");
+  }
+  for (var j = 0; j < tiposProyecto.length; j++) tiposProyecto[j].addEventListener("change", syncTipoProyecto);
+
   if (form && archivo) {
     var max = Number(form.getAttribute("data-max-bytes")) || 4194304;
     archivo.addEventListener("change", function () {
@@ -55,6 +64,7 @@
       archivo.reportValidity();
     });
     form.addEventListener("submit", function (ev) {
+      syncTipoProyecto();
       if (!form.checkValidity()) { ev.preventDefault(); form.reportValidity(); return; }
       var btn = form.querySelector("button[type=submit]");
       if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
